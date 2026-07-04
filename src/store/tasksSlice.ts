@@ -3,7 +3,7 @@ import type { RootState } from "./store";
 import type { RawTasksResponse, Task, WsEvent } from "@/types/task";
 import { normalizeTasks } from "@/lib/normalize";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:4000";
 
 const tasksAdapter = createEntityAdapter<Task>({
   sortComparer: (a, b) => b.updatedAt - a.updatedAt,
